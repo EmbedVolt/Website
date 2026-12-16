@@ -7,17 +7,17 @@
 <meta name="description" content="Merkonafhankelijke laadpaal-diagnose op firmwareniveau, OCPP-integratie en load balancing. Op locatie in Noord-Brabant en provincie Utrecht, op afstand in heel Nederland.">
 <link rel="canonical" href="https://embedvolt.nl/">
 <meta property="og:title" content="EmbedVolt Engineering">
-<meta property="og:description" content="Laadpaal in storing? Wij lezen wat de firmware zegt.">
+<meta property="og:description" content="Engineering, integratie en testen van laadinfrastructuur.">
 <meta property="og:url" content="https://embedvolt.nl/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='1' y='1' width='32' height='32' rx='8' fill='%2312232A'/%3E%3Cpath d='M6 11h6v12h5V11h5v12h6' fill='none' stroke='%23F0B53A' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/embedvolt-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --ground:#EEF1EC; --surface:#F8FAF6; --raise:#FFFFFF; --ink:#12232A; --muted:#4F6166; --line:#CFD8D2;
-  --accent:#0B6F6A; --accent-ink:#FFFFFF; --signal:#C98A0E; --signal-soft:#F6E7C4;
+  --ground:#F4F8FF; --surface:#F8FAFF; --raise:#FFFFFF; --ink:#071B4A; --muted:#455875; --line:#D7E4FF;
+  --accent:#1261D6; --accent-ink:#FFFFFF; --signal:#C98A0E; --signal-soft:#F6E7C4;
   --code-bg:#12232A; --code-ink:#DCE7E3; --code-dim:#7C9A96; --ok:#2E8B57; --bad:#C2413A;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -26,14 +26,14 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --ground:#0C1618; --surface:#122022; --raise:#172a2c; --ink:#E3ECE8; --muted:#9DB0AC; --line:#26393A;
-  --accent:#3FC0B5; --accent-ink:#06201E; --signal:#F0B53A; --signal-soft:#3A2F14;
+  --ground:#0B1330; --surface:#101F42; --raise:#172B50; --ink:#EAF1FF; --muted:#AABBD5; --line:#30466A;
+  --accent:#66B1FF; --accent-ink:#071B4A; --signal:#F0B53A; --signal-soft:#3A2F14;
   --code-bg:#081012; --code-ink:#D6E3DF; --code-dim:#6F8C88;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#0C1618; --surface:#122022; --raise:#172a2c; --ink:#E3ECE8; --muted:#9DB0AC; --line:#26393A;
-  --accent:#3FC0B5; --accent-ink:#06201E; --signal:#F0B53A; --signal-soft:#3A2F14;
+  --ground:#0B1330; --surface:#101F42; --raise:#172B50; --ink:#EAF1FF; --muted:#AABBD5; --line:#30466A;
+  --accent:#66B1FF; --accent-ink:#071B4A; --signal:#F0B53A; --signal-soft:#3A2F14;
   --code-bg:#081012; --code-ink:#D6E3DF; --code-dim:#6F8C88;
 }
 *{box-sizing:border-box}
@@ -167,6 +167,7 @@ label{display:grid;gap:6px;font-size:.88rem;font-weight:500}
 input,select,textarea{font:400 1rem var(--body);color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
 textarea{min-height:120px;resize:vertical}
 .form-out{background:var(--signal-soft);border-radius:8px;padding:14px;font-size:.92rem;display:grid;gap:8px}
+.form-out[hidden]{display:none}
 .form-out pre{margin:0;white-space:pre-wrap;font:400 .8rem var(--mono)}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 
@@ -211,10 +212,11 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="EmbedVolt Engineering">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11h6v12h5V11h5v12h6" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <img src="assets/embedvolt-mark.svg" width="53" height="34" alt="">
       <span>EmbedVolt<small>Engineering</small></span>
     </a>
     <nav class="links" aria-label="Hoofdmenu">
+      <a href="#ocpp-studio">OCPP Studio</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -228,6 +230,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
     </button>
     <nav class="mnav" id="mnav" hidden aria-label="Menu">
+      <a href="#ocpp-studio">OCPP Studio</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -242,7 +245,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   <section class="hero">
     <div class="copy">
       <span class="eyebrow" data-i18n="h_eyebrow">Laadpaal-diagnose op firmwareniveau · Noord-Brabant &amp; provincie Utrecht</span>
-      <h1 data-i18n="h_title">Laadpaal in storing? Wij lezen wat de firmware zegt.</h1>
+      <h1 data-i18n="h_title">Engineering, integratie en testen van laadinfrastructuur.</h1>
       <p class="lede" data-i18n="h_lede">EmbedVolt Engineering zoekt uit <em>waarom</em> een laadpunt faalt — in de OCPP-logs, de backendkoppeling en de communicatie met de auto. Voor installateurs, CPO's en bedrijven die niet nóg een keer een monteur willen laten resetten.</p>
       <div class="ctas">
         <a class="btn primary" href="#contact" data-i18n="h_cta1">Storing melden</a>
@@ -262,6 +265,14 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
     </figure>
   </section>
 
+  <section id="ocpp-studio">
+    <span class="eyebrow">EmbedVolt · Software</span>
+    <img src="assets/ocpp-studio-mark.svg" width="96" height="100" alt="">
+    <h2>OCPP Studio</h2>
+    <p data-i18n="studio_intro">Een testomgeving voor laadpaalfabrikanten, firmwareteams en QA. Analyseer OCPP-berichten, test verbindingen en onderzoek laadscenario's.</p>
+    <a class="btn primary" href="https://ocpp-studio.embedvolt.nl/" data-i18n="studio_open">Open OCPP Studio</a>
+    <a class="btn ghost" href="#contact" id="studio-demo-link" data-i18n="studio_demo">Vraag een demo aan</a>
+  </section>
   <section id="log">
     <div class="sec-head">
       <span class="eyebrow" data-i18n="l_eyebrow">Zo werken we</span>
@@ -286,7 +297,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
         <h3 data-i18n="v_title">Wat we hieruit halen</h3>
         <dl>
           <div><dt data-i18n="v_d1">Symptoom</dt><dd data-i18n="v_s">Laadpaal valt na ± 5 min uit; resetten helpt telkens even.</dd></div>
-          <div><dt data-i18n="v_d2">Oorzaak</dt><dd data-i18n="v_c">DC-lekstroombewaking (6 mA) grijpt in bij laden op 2 fasen — wijst op de auto of kabel, niet op de laadpaal.</dd></div>
+          <div><dt data-i18n="v_d2">Oorzaak</dt><dd data-i18n="v_c">DC-lekstroombewaking grijpt in tijdens het laden. Onderzoek van voertuig, kabel en laadpaal is nodig.</dd></div>
           <div><dt data-i18n="v_d3">Advies</dt><dd data-i18n="v_a">Geen resets meer op afstand; test met ander voertuig en laat de laadkabel meten.</dd></div>
         </dl>
       </div>
@@ -443,14 +454,15 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
               <option data-i18n="fo2">OCPP / backendintegratie</option>
               <option data-i18n="fo3">Load balancing / EMS</option>
               <option data-i18n="fo4">Samenwerking als installateur</option>
+              <option data-i18n="fo6">OCPP Studio demo</option>
               <option data-i18n="fo5">Anders</option>
             </select>
           </label>
         </div>
         <label for="f-model"><span data-i18n="fm_model">Merk, type en laadpunt-ID</span><input id="f-model" name="model"></label>
         <label for="f-msg"><span data-i18n="fm_msg">Omschrijving</span><textarea id="f-msg" name="msg" required></textarea></label>
-        <button class="btn primary" type="submit" data-i18n="fm_send">Verstuur aanvraag</button>
-        <div class="form-out" id="form-out" hidden></div>
+        <button class="btn primary" type="submit" data-i18n="fm_send">Maak e-mail klaar</button>
+        <div class="form-out" id="form-out" role="status" hidden></div>
       </form>
     </div>
   </section>
@@ -495,9 +507,10 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 
 // ---- i18n ----
 const EN={
+  studio_intro:"A test environment for charger manufacturers, firmware teams and QA. Inspect OCPP messages, test connections and investigate charging scenarios.",studio_open:"Open OCPP Studio",studio_demo:"Request a demo",
   nav1:"Services",nav2:"How we work",nav3:"Pricing",nav4:"Contact",
   h_eyebrow:"Firmware-level EV charger diagnostics · North Brabant & Utrecht province",
-  h_title:"Charger faulted? We read what the firmware is telling you.",
+  h_title:"EV charging engineering, integration and testing.",
   h_lede:"EmbedVolt Engineering finds out <em>why</em> a charge point fails — in the OCPP logs, the backend connection and the communication with the car. For installers, CPOs and businesses who don't want to send another technician just to reset it.",
   h_cta1:"Report a fault",h_cta2:"See services",f1:"Brand-independent",f2:"Remote diagnostics",
   scope_cap:"The Control Pilot signal: where every charging session starts — and many faults do too.",
@@ -505,7 +518,7 @@ const EN={
   l_lede:"Many faults can be traced before anyone gets in a van. We analyse the messages between charger and backend and tell you what is really going on.",
   l_tag:"Example analysis",v_title:"What we take from it",v_d1:"Symptom",v_d2:"Cause",v_d3:"Advice",
   v_s:"Charger drops out after ~5 min; a reset helps briefly every time.",
-  v_c:"DC residual-current monitoring (6 mA) trips while charging on 2 phases — points to the car or cable, not the charger.",
+  v_c:"DC residual-current monitoring trips during charging. The vehicle, cable and charger require further investigation.",
   v_a:"Stop remote resets; test with another vehicle and have the charging cable measured.",
   p_eyebrow:"The language of chargers",p_title:"We speak every protocol between socket and cloud.",
   p1:"Backend link, most chargers in the NL",p2:"Device model, security profiles 1–3",p3:"Control Pilot & Proximity, charging states",p4:"Plug & Charge, communication with the car",p5:"kWh meters, EMS, load balancing",p6:"Certificates, secure connections",
@@ -536,8 +549,8 @@ const EN={
   q3:"Do you replace parts as well?",q3a:"Our strength is diagnosis. Work on the electrical installation and hardware replacement is arranged with your installer or a qualified partner.",
   q4:"Do you work for private customers?",q4a:"Yes, especially for recurring faults a reset won't fix. Our focus is business charging infrastructure.",
   c_title:"Report a fault or discuss a project",c_lede:"We reply within one working day.",c_phone:"Phone / WhatsApp",c_area:"Service area",c_area_v:"On site in North Brabant and the province of Utrecht · remotely across the Netherlands",c_mail1:"General",c_mail2:"Faults & support",c_mail3:"Direct contact — Ola Younis",copy:"copy",
-  fm_name:"Name",fm_company:"Company (optional)",fm_type:"Subject",fm_model:"Brand, model and charge point ID",fm_msg:"Description",fm_send:"Send request",
-  fo1:"Report a fault",fo2:"OCPP / backend integration",fo3:"Load balancing / EMS",fo4:"Partnering as an installer",fo5:"Other",cb_call:"Call"
+  fm_name:"Name",fm_company:"Company (optional)",fm_type:"Subject",fm_model:"Brand, model and charge point ID",fm_msg:"Description",fm_send:"Prepare email",
+  fo1:"Report a fault",fo2:"OCPP / backend integration",fo3:"Load balancing / EMS",fo4:"Partnering as an installer",fo6:"OCPP Studio demo",fo5:"Other",cb_call:"Call"
 };
 const NL={}; document.querySelectorAll('[data-i18n]').forEach(e=>{NL[e.dataset.i18n]=e.innerHTML;});
 const CPL={nl:{A:'geen auto',B:'auto verbonden',C:'laden'},en:{A:'no vehicle',B:'vehicle connected',C:'charging'}};
@@ -575,9 +588,11 @@ document.getElementById('form').addEventListener('submit',ev=>{
   out.hidden=false;
   out.innerHTML=(lang==='en'?`<strong>Almost done — send this message to ${addr}:</strong>`:`<strong>Bijna klaar — stuur dit bericht naar ${addr}:</strong>`)+'<pre id="f-body"></pre><button class="copy-btn" type="button" id="f-copy">'+(lang==='en'?'copy message':'kopieer bericht')+'</button>';
   document.getElementById('f-body').textContent=body;
-  document.getElementById('f-copy').onclick=()=>{navigator.clipboard?.writeText(body).catch(()=>selectText(document.getElementById('f-body')));};
+  const mail=document.createElement("a");mail.className="btn primary";mail.textContent=lang==="en"?"Open email app":"Open e-mailapp";mail.href="mailto:"+addr+"?subject="+encodeURIComponent(g("f-type"))+"&body="+encodeURIComponent(body);out.appendChild(mail);
+  document.getElementById('f-copy').onclick=()=>{if(navigator.clipboard){navigator.clipboard.writeText(body).catch(()=>selectText(document.getElementById('f-body')));}else selectText(document.getElementById('f-body'));};
 });
 
+document.getElementById("studio-demo-link").addEventListener("click",()=>{const sel=document.getElementById("f-type");sel.selectedIndex=Array.from(sel.options).findIndex(o=>o.dataset.i18n==="fo6");});
 // ---- mobile menu ----
 (function(){const b=document.getElementById('menu-btn'),m=document.getElementById('mnav');if(!b)return;
 b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);});
