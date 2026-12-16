@@ -215,6 +215,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
       <span>EmbedVolt<small>Engineering</small></span>
     </a>
     <nav class="links" aria-label="Hoofdmenu">
+      <a href="#ocpp-studio">OCPP Studio</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -228,6 +229,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
     </button>
     <nav class="mnav" id="mnav" hidden aria-label="Menu">
+      <a href="#ocpp-studio">OCPP Studio</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -267,7 +269,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
     <h2>OCPP Studio</h2>
     <p data-i18n="studio_intro">Een testomgeving voor laadpaalfabrikanten, firmwareteams en QA. Analyseer OCPP-berichten, test verbindingen en onderzoek laadscenario's.</p>
     <a class="btn primary" href="https://ocpp-studio.embedvolt.nl/" data-i18n="studio_open">Open OCPP Studio</a>
-    <a class="btn ghost" href="#contact" data-i18n="studio_demo">Vraag een demo aan</a>
+    <a class="btn ghost" href="#contact" id="studio-demo-link" data-i18n="studio_demo">Vraag een demo aan</a>
   </section>
   <section id="log">
     <div class="sec-head">
@@ -450,14 +452,15 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
               <option data-i18n="fo2">OCPP / backendintegratie</option>
               <option data-i18n="fo3">Load balancing / EMS</option>
               <option data-i18n="fo4">Samenwerking als installateur</option>
+              <option data-i18n="fo6">OCPP Studio demo</option>
               <option data-i18n="fo5">Anders</option>
             </select>
           </label>
         </div>
         <label for="f-model"><span data-i18n="fm_model">Merk, type en laadpunt-ID</span><input id="f-model" name="model"></label>
         <label for="f-msg"><span data-i18n="fm_msg">Omschrijving</span><textarea id="f-msg" name="msg" required></textarea></label>
-        <button class="btn primary" type="submit" data-i18n="fm_send">Verstuur aanvraag</button>
-        <div class="form-out" id="form-out" hidden></div>
+        <button class="btn primary" type="submit" data-i18n="fm_send">Maak e-mail klaar</button>
+        <div class="form-out" id="form-out" role="status" hidden></div>
       </form>
     </div>
   </section>
@@ -544,8 +547,8 @@ const EN={
   q3:"Do you replace parts as well?",q3a:"Our strength is diagnosis. Work on the electrical installation and hardware replacement is arranged with your installer or a qualified partner.",
   q4:"Do you work for private customers?",q4a:"Yes, especially for recurring faults a reset won't fix. Our focus is business charging infrastructure.",
   c_title:"Report a fault or discuss a project",c_lede:"We reply within one working day.",c_phone:"Phone / WhatsApp",c_area:"Service area",c_area_v:"On site in North Brabant and the province of Utrecht · remotely across the Netherlands",c_mail1:"General",c_mail2:"Faults & support",c_mail3:"Direct contact — Ola Younis",copy:"copy",
-  fm_name:"Name",fm_company:"Company (optional)",fm_type:"Subject",fm_model:"Brand, model and charge point ID",fm_msg:"Description",fm_send:"Send request",
-  fo1:"Report a fault",fo2:"OCPP / backend integration",fo3:"Load balancing / EMS",fo4:"Partnering as an installer",fo5:"Other",cb_call:"Call"
+  fm_name:"Name",fm_company:"Company (optional)",fm_type:"Subject",fm_model:"Brand, model and charge point ID",fm_msg:"Description",fm_send:"Prepare email",
+  fo1:"Report a fault",fo2:"OCPP / backend integration",fo3:"Load balancing / EMS",fo4:"Partnering as an installer",fo6:"OCPP Studio demo",fo5:"Other",cb_call:"Call"
 };
 const NL={}; document.querySelectorAll('[data-i18n]').forEach(e=>{NL[e.dataset.i18n]=e.innerHTML;});
 const CPL={nl:{A:'geen auto',B:'auto verbonden',C:'laden'},en:{A:'no vehicle',B:'vehicle connected',C:'charging'}};
@@ -583,9 +586,11 @@ document.getElementById('form').addEventListener('submit',ev=>{
   out.hidden=false;
   out.innerHTML=(lang==='en'?`<strong>Almost done — send this message to ${addr}:</strong>`:`<strong>Bijna klaar — stuur dit bericht naar ${addr}:</strong>`)+'<pre id="f-body"></pre><button class="copy-btn" type="button" id="f-copy">'+(lang==='en'?'copy message':'kopieer bericht')+'</button>';
   document.getElementById('f-body').textContent=body;
+  const mail=document.createElement("a");mail.className="btn primary";mail.textContent=lang==="en"?"Open email app":"Open e-mailapp";mail.href="mailto:"+addr+"?subject="+encodeURIComponent(g("f-type"))+"&body="+encodeURIComponent(body);out.appendChild(mail);
   document.getElementById('f-copy').onclick=()=>{navigator.clipboard?.writeText(body).catch(()=>selectText(document.getElementById('f-body')));};
 });
 
+document.getElementById("studio-demo-link").addEventListener("click",()=>{const sel=document.getElementById("f-type");sel.selectedIndex=Array.from(sel.options).findIndex(o=>o.dataset.i18n==="fo6");});
 // ---- mobile menu ----
 (function(){const b=document.getElementById('menu-btn'),m=document.getElementById('mnav');if(!b)return;
 b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);});
