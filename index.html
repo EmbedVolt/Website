@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
+  --header-bg:#EDF5FF; --mark-ink:#001648; --mark-blue:#005EFA;
   --ground:#F4F8FF; --surface:#F8FAFF; --raise:#FFFFFF; --ink:#071B4A; --muted:#455875; --line:#D7E4FF;
   --accent:#1261D6; --accent-ink:#FFFFFF; --signal:#C98A0E; --signal-soft:#F6E7C4;
   --code-bg:#12232A; --code-ink:#DCE7E3; --code-dim:#7C9A96; --ok:#2E8B57; --bad:#C2413A;
@@ -26,12 +27,14 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
+  --header-bg:#0B1330; --mark-ink:#F3F8FF; --mark-blue:#43AEFF;
   --ground:#0B1330; --surface:#101F42; --raise:#172B50; --ink:#EAF1FF; --muted:#AABBD5; --line:#30466A;
   --accent:#66B1FF; --accent-ink:#071B4A; --signal:#F0B53A; --signal-soft:#3A2F14;
   --code-bg:#081012; --code-ink:#D6E3DF; --code-dim:#6F8C88;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
+  --header-bg:#0B1330; --mark-ink:#F3F8FF; --mark-blue:#43AEFF;
   --ground:#0B1330; --surface:#101F42; --raise:#172B50; --ink:#EAF1FF; --muted:#AABBD5; --line:#30466A;
   --accent:#66B1FF; --accent-ink:#071B4A; --signal:#F0B53A; --signal-soft:#3A2F14;
   --code-bg:#081012; --code-ink:#D6E3DF; --code-dim:#6F8C88;
@@ -57,17 +60,19 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .sec-head{display:grid;gap:12px;margin-bottom:36px;max-width:720px}
 
 /* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(8px);margin-inline:calc(-1*clamp(16px,4vw,48px));padding:12px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--header-bg);margin-inline:calc(-1*clamp(16px,4vw,48px));padding:21px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-stretch:125%;font-size:1.15rem;margin-right:auto}
-.brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-stretch:100%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-stretch:125%;font-size:1.42rem;line-height:1.08;letter-spacing:-.03em;margin-right:auto}
+.brand svg{display:block;width:72px;height:auto;flex:none}
+html{scroll-padding-top:100px}
+.brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;font-stretch:100%;margin-top:5px}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
 .links a:hover{color:var(--accent)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{font:500 .8rem var(--mono);background:none;border:0;color:var(--muted);padding:5px 11px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-@media (max-width:720px){.links{display:none}}
+@media (max-width:980px){.links{display:none}}
 
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--body);padding:13px 22px;border-radius:999px;text-decoration:none;border:1.5px solid var(--accent);cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
@@ -180,13 +185,17 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 .mnav{display:none}
 .log .row,.log .err{width:max-content;min-width:100%}
 .callbar{display:none}
-@media (max-width:720px){
+@media (max-width:980px){
+  .nav{padding-block:14px}
+  .nav .wrap{gap:12px}
   .menu-btn{display:inline-flex}
   .lang button{padding:9px 13px}
-  .mnav{display:grid;gap:4px;padding-block:8px 14px;width:100%}
+  .mnav{max-height:calc(100dvh - 150px);overflow-y:auto;display:grid;gap:4px;padding-block:8px 14px;width:100%}
   .mnav[hidden]{display:none!important}
   .mnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:1.05rem;padding:12px 4px;border-bottom:1px solid var(--line)}
   .mnav a.btn{border-bottom:1.5px solid var(--accent);justify-content:center;margin-top:10px;color:var(--accent-ink)}
+}
+@media (max-width:720px){
   .hero .ctas .btn{flex:1 1 100%;justify-content:center}
   .scope{padding:14px 12px 12px}
   #cp .t-sm{display:none}
@@ -205,6 +214,19 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   .callbar .wa{color:var(--ink);background:var(--raise)}
 }
 @media (max-width:380px){.protos{grid-template-columns:1fr}}
+@media(max-width:480px){
+  .nav .wrap{gap:8px}
+  .brand{gap:6px;font-size:1.05rem}
+  .brand svg{width:49px}
+  .brand small{font-size:.54rem;letter-spacing:.18em;margin-top:3px}
+  .nav .lang button{padding:10px 8px}
+}
+@media(max-width:359px){
+  .nav .wrap{gap:5px}
+  .brand{font-size:.92rem;gap:4px}
+  .brand svg{width:40px}
+  .nav .lang button{padding-inline:6px}
+}
 </style>
 <style>body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}</style>
 </head>
@@ -212,7 +234,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="EmbedVolt Engineering">
-      <img src="assets/embedvolt-mark.svg" width="53" height="34" alt="">
+      <svg width="72" height="46" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><path fill="var(--mark-ink)" d="M22 16H66L59 25H29L26 31H37L32 36H21L15 42H18L21 39H59L55 53 50 41H25L18 50H13L10 54H21L20 58H32L35 53H52L47 62H1Z M58 56L66 46L68 51L88 16H100L72 62H61Z"/><path fill="var(--mark-blue)" d="M81 1L52 37H63L52 63L75 31H65Z"/><g stroke="var(--mark-blue)" fill="none" stroke-width="1.6"><path d="M34 32H43 M14 52H21L27 46H39 M16 55H27"/><circle cx="45" cy="32" r="2"/><circle cx="41" cy="46" r="2"/><circle cx="29" cy="55" r="2"/></g></svg>
       <span>EmbedVolt<small>Engineering</small></span>
     </a>
     <nav class="links" aria-label="Hoofdmenu">
