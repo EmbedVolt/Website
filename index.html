@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EmbedVolt Engineering — Laadpaal-diagnose &amp; OCPP-integratie</title>
-<meta name="description" content="Merkonafhankelijke laadpaal-diagnose op firmwareniveau, OCPP-integratie en load balancing. Op locatie in Noord-Brabant en provincie Utrecht, op afstand in heel Nederland.">
+<title>EmbedVolt Engineering — Software en validatie voor laadstations</title>
+<meta name="description" content="EmbedVolt ontwikkelt en test software voor laadstations. OCPP-integratie, interoperabiliteit, firmwarevalidatie en technische ondersteuning voor R&amp;D en QA.">
 <link rel="canonical" href="https://embedvolt.nl/">
 <meta property="og:title" content="EmbedVolt Engineering">
-<meta property="og:description" content="Engineering, integratie en testen van laadinfrastructuur.">
+<meta property="og:description" content="Software, testomgevingen en validatie voor fabrikanten van laadstations.">
 <meta property="og:url" content="https://embedvolt.nl/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/embedvolt-mark.svg">
@@ -228,6 +228,13 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   .nav .lang button{padding-inline:6px}
 }
 #ocpp-studio .studio-mark{display:block;margin:16px 0;stroke:var(--mark-ink);color:var(--mark-blue)}
+.studio-heading,.studio-actions{display:flex;align-items:center;gap:18px}
+.studio-actions{flex-wrap:wrap;gap:12px}
+#ocpp-studio .lede{max-width:76ch}
+.studio-specs{font-family:var(--mono);font-size:.87rem;margin:16px 0 24px}
+.studio-plans,.company-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.company-story{margin:0 0 44px}.company-story h2{grid-column:1/-1}.company-story p{color:var(--muted)}
+@media(max-width:720px){.studio-plans,.company-story{grid-template-columns:1fr}.studio-heading{gap:12px;margin-bottom:16px}#ocpp-studio .studio-mark{width:58px;height:58px;flex:none}.studio-heading h2{font-size:clamp(1.45rem,6vw,2rem)}}
 </style>
 <style>body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}</style>
 </head>
@@ -258,7 +265,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
       <a href="#contact" data-i18n="nav4">Contact</a>
-      <a class="btn primary" href="#contact" data-i18n="h_cta1">Storing melden</a>
+      <a class="btn primary" href="#contact" data-i18n="h_cta1">Bespreek uw project</a>
     </nav>
   </div>
 </header>
@@ -267,11 +274,11 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 
   <section class="hero">
     <div class="copy">
-      <span class="eyebrow" data-i18n="h_eyebrow">Laadpaal-diagnose op firmwareniveau · Noord-Brabant &amp; provincie Utrecht</span>
-      <h1 data-i18n="h_title">Engineering, integratie en testen van laadinfrastructuur.</h1>
-      <p class="lede" data-i18n="h_lede">EmbedVolt Engineering zoekt uit <em>waarom</em> een laadpunt faalt — in de OCPP-logs, de backendkoppeling en de communicatie met de auto. Voor installateurs, CPO's en bedrijven die niet nóg een keer een monteur willen laten resetten.</p>
+      <span class="eyebrow" data-i18n="h_eyebrow">EmbedVolt Engineering · Nederland</span>
+      <h1 data-i18n="h_title">Software en validatie voor laadstations</h1>
+      <p class="lede" data-i18n="h_lede">Wij helpen fabrikanten en hun R&amp;D- en QA-teams om laadsoftware te ontwikkelen, koppelingen te testen en storingen te reproduceren. Van het eerste stuursignaal van de auto tot het laatste OCPP-bericht.</p>
       <div class="ctas">
-        <a class="btn primary" href="#contact" data-i18n="h_cta1">Storing melden</a>
+        <a class="btn primary" href="#contact" data-i18n="h_cta1">Bespreek uw project</a>
         <a class="btn ghost" href="#diensten" data-i18n="h_cta2">Bekijk diensten</a>
       </div>
       <ul class="facts">
@@ -289,12 +296,16 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   </section>
 
   <section id="ocpp-studio">
-    <span class="eyebrow">EmbedVolt · Software</span>
-    <svg width="88" height="88" viewBox="0 0 96 96" class="studio-mark" aria-hidden="true" focusable="false"><use href="assets/ocpp-studio-mark.svg?v=2#studio"/></svg>
-    <h2>OCPP Studio</h2>
-    <p data-i18n="studio_intro">Een testomgeving voor laadpaalfabrikanten, firmwareteams en QA. Analyseer OCPP-berichten, test verbindingen en onderzoek laadscenario's.</p>
-    <a class="btn primary" href="https://ocpp-studio.embedvolt.nl/" data-i18n="studio_open">Open OCPP Studio</a>
+    <div class="studio-heading"><svg width="88" height="88" viewBox="0 0 96 96" class="studio-mark" aria-hidden="true" focusable="false"><use href="assets/ocpp-studio-mark.svg?v=2#studio"/></svg><div><span class="eyebrow" data-i18n="studio_label">Testsoftware voor R&amp;D en QA</span><h2>OCPP Studio</h2></div></div>
+    <p class="lede" data-i18n="studio_intro">Sluit een echt laadstation aan op onze testbackend (CSMS). Verstuur een commando, bekijk het antwoord en herhaal de test na een firmwarewijziging.</p>
+    <p class="studio-specs" data-i18n="studio_specs">OCPP 1.6J, 2.0.1 en 2.1 · TLS 1.2 en 1.3 · Security Profiles 1, 2 en 3</p>
+    <div class="studio-actions"><a class="btn primary" href="https://ocpp-studio.embedvolt.nl/" data-i18n="studio_open">Open OCPP Studio</a>
     <a class="btn ghost" href="#contact" id="studio-demo-link" data-i18n="studio_demo">Vraag een demo aan</a>
+  </div>
+    <div class="studio-plans">
+      <article class="svc"><span class="eyebrow" data-i18n="studio_lab">In ontwikkeling</span><h3 data-i18n="studio_check">Pre-compliance voor laadstations</h3><p data-i18n="studio_check_copy">We ontwikkelen controles voor ENCS, RED (EN 18031), AFIR en de Cyber Resilience Act. Het rapport laat zien wat we hebben getest en waar nog documentatie of inspectie op locatie nodig is. Dit is een technische voorbereiding op een formele beoordeling.</p></article>
+      <article class="svc"><span class="eyebrow" data-i18n="studio_lab">In ontwikkeling</span><h3>EV Simulation</h3><p data-i18n="studio_ev">Met onze voertuigsimulator kunt u straks ISO 15118, DIN SPEC 70121 en de communicatie op signaalniveau testen, waaronder Control Pilot en PWM. Zo kunt u hetzelfde laadscenario herhalen zonder voor elke test een auto nodig te hebben.</p></article>
+    </div>
   </section>
   <section id="log">
     <div class="sec-head">
@@ -330,7 +341,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   <section id="protocollen">
     <div class="sec-head">
       <span class="eyebrow" data-i18n="p_eyebrow">De taal van laadpalen</span>
-      <h2 data-i18n="p_title">We spreken elk protocol tussen stopcontact en cloud.</h2>
+      <h2 data-i18n="p_title">Van het signaal aan de stekker tot het bericht in de backend</h2>
     </div>
     <div class="protos">
       <div><b>OCPP 1.6J</b><span data-i18n="p1">Backend-koppeling, de meeste palen in NL</span></div>
@@ -345,7 +356,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   <section id="diensten">
     <div class="sec-head">
       <span class="eyebrow" data-i18n="s_eyebrow">Diensten</span>
-      <h2 data-i18n="s_title">Van één haperende paal tot een compleet laadplein.</h2>
+      <h2 data-i18n="s_title">Engineering en ondersteuning in het veld</h2>
     </div>
     <div class="services">
       <article class="svc">
@@ -388,13 +399,14 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   </section>
 
   <section id="voor-wie">
+    <div class="company-story"><h2 data-i18n="company_title">Over EmbedVolt Engineering</h2><p data-i18n="company_story">Softwareontwikkelaars en QA-engineers met ervaring bij verschillende bedrijven in de laadsector richtten EmbedVolt in 2026 op in Nederland. Ons doel is om de ontwikkeling en validatie van laadstations eenvoudiger te maken.</p><p data-i18n="company_work">We ontwikkelen laadsoftware en testomgevingen op maat. Samen met uw team testen we of het laadstation, de auto en de backend goed en veilig samenwerken. Ook helpen we bij het vertalen van Europese eisen naar concrete testvragen.</p></div>
     <div class="sec-head">
       <span class="eyebrow" data-i18n="a_eyebrow">Voor wie</span>
-      <h2 data-i18n="a_title">Technische partner achter de laadinfrastructuur.</h2>
+      <h2 data-i18n="a_title">Wie we ondersteunen</h2>
     </div>
     <div class="aud">
-      <div><h3 data-i18n="a1_t">Installateurs</h3><p data-i18n="a1_p">U installeert, wij lossen de software- en communicatieproblemen op die buiten uw vak vallen.</p></div>
-      <div><h3 data-i18n="a2_t">CPO's &amp; beheerders</h3><p data-i18n="a2_p">Minder uitval, minder onnodige monteursritten en een duidelijke oorzaak per storing.</p></div>
+      <div><h3 data-i18n="a1_t">Fabrikanten en ontwikkelteams</h3><p data-i18n="a1_p">We bouwen testopstellingen op maat, onderzoeken afwijkend gedrag en helpen QA-teams een firmwareversie te beoordelen voor vrijgave.</p></div>
+      <div><h3 data-i18n="a2_t">Installateurs en laadpaalbeheerders</h3><p data-i18n="a2_p">We onderzoeken verbindingsproblemen en transactiefouten op afstand of op locatie in Noord-Brabant en de provincie Utrecht.</p></div>
       <div><h3 data-i18n="a3_t">Bedrijven &amp; VvE's</h3><p data-i18n="a3_p">Eigen laadplein dat niet doet wat het moet? Wij zoeken uit waar het misgaat — onafhankelijk van merk of leverancier.</p></div>
     </div>
   </section>
@@ -530,12 +542,21 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 
 // ---- i18n ----
 const EN={
-  studio_intro:"A test environment for charger manufacturers, firmware teams and QA. Inspect OCPP messages, test connections and investigate charging scenarios.",studio_open:"Open OCPP Studio",studio_demo:"Request a demo",
+  studio_label:"Test software for R&amp;D and QA",
+  studio_specs:"OCPP 1.6J, 2.0.1 and 2.1 · TLS 1.2 and 1.3 · Security Profiles 1, 2 and 3",
+  studio_lab:"In progress",
+  studio_check:"Charger pre-compliance",
+  studio_check_copy:"We’re developing checks for ENCS, RED (EN 18031), AFIR and the Cyber Resilience Act. The report will identify what was tested and where documentation or on-site inspection is still needed. It supports preparation for formal assessment.",
+  studio_ev:"Our vehicle simulator will let engineers test ISO 15118, DIN SPEC 70121 and low-level communication, including Control Pilot states and PWM signals. Repeat the same charging scenario without needing a vehicle for every test.",
+  company_title:"About EmbedVolt Engineering",
+  company_story:"Software developers and QA engineers founded EmbedVolt in the Netherlands in 2026 after working across several EV charging companies. Our goal is to make charging station development and validation simpler.",
+  company_work:"We develop charging software and custom test environments. We work with your engineers to check interoperability and communication security across the vehicle, charger and backend. We also help translate evolving European requirements into specific test questions.",
+  studio_intro:"Connect a physical charger to our test backend (CSMS). Send a command, inspect the response and repeat the test after a firmware change.",studio_open:"Open OCPP Studio",studio_demo:"Request a demo",
   nav1:"Services",nav2:"How we work",nav3:"Pricing",nav4:"Contact",
-  h_eyebrow:"Firmware-level EV charger diagnostics · North Brabant & Utrecht province",
-  h_title:"EV charging engineering, integration and testing.",
-  h_lede:"EmbedVolt Engineering finds out <em>why</em> a charge point fails — in the OCPP logs, the backend connection and the communication with the car. For installers, CPOs and businesses who don't want to send another technician just to reset it.",
-  h_cta1:"Report a fault",h_cta2:"See services",f1:"Brand-independent",f2:"Remote diagnostics",
+  h_eyebrow:"EmbedVolt Engineering · The Netherlands",
+  h_title:"EV charging software and validation",
+  h_lede:"We help manufacturers and their R&amp;D and QA teams develop charging software, test integrations and reproduce faults, from the first vehicle signal to the final OCPP message.",
+  h_cta1:"Discuss your project",h_cta2:"See services",f1:"Brand-independent",f2:"Remote diagnostics",
   scope_cap:"The Control Pilot signal: where every charging session starts — and many faults do too.",
   l_eyebrow:"How we work",l_title:"Logs first, ladder later.",
   l_lede:"Many faults can be traced before anyone gets in a van. We analyse the messages between charger and backend and tell you what is really going on.",
@@ -543,18 +564,18 @@ const EN={
   v_s:"Charger drops out after ~5 min; a reset helps briefly every time.",
   v_c:"DC residual-current monitoring trips during charging. The vehicle, cable and charger require further investigation.",
   v_a:"Stop remote resets; test with another vehicle and have the charging cable measured.",
-  p_eyebrow:"The language of chargers",p_title:"We speak every protocol between socket and cloud.",
+  p_eyebrow:"The language of chargers",p_title:"From the connector signal to the backend message",
   p1:"Backend link, most chargers in the NL",p2:"Device model, security profiles 1–3",p3:"Control Pilot & Proximity, charging states",p4:"Plug & Charge, communication with the car",p5:"kWh meters, EMS, load balancing",p6:"Certificates, secure connections",
-  s_eyebrow:"Services",s_title:"From one flaky charger to a full charging site.",
+  s_eyebrow:"Services",s_title:"Engineering and field support",
   s1_t:"Fault diagnostics",s1_p:"Analysing recurring or structural faults using logs, error codes and meter data.",s1_l1:"Remotely via your CPMS or log files",s1_l2:"On site with measurement equipment",s1_l3:"Clear report with cause and fix",
   s2_t:"OCPP & backend integration",s2_p:"Connecting chargers to a (new) management platform and fixing connection or transaction issues.",s2_l1:"Migration to another CPMS",s2_l2:"Authorisation, RFID and transactions",s2_l3:"Security profiles & certificates",
   s3_t:"Load balancing & energy management",s3_p:"Getting chargers, kWh meters and EMS to work together over Modbus — without tripping the main fuse.",s3_l1:"Dynamic load balancing",s3_l2:"Solar PV and battery integration",s3_l3:"Smart charging profiles",
   s4_t:"Configuration & commissioning",s4_p:"Delivering new charge points correctly configured and tested, including a configuration report.",s4_l1:"Parameters and network setup",s4_l2:"Functional test with a vehicle",s4_l3:"Handover report per charge point",
   s5_t:"Firmware updates",s5_p:"Safely updating one charger or a whole fleet, with checks up front and a fallback plan.",s5_l1:"Reviewing release notes and risks",s5_l2:"Staged rollout via OCPP",s5_l3:"Verification after update",
   s6_t:"Second-line support",s6_p:"Technical backup for installers and CPOs: we take over the hard tickets.",s6_l1:"Escalations your helpdesk can't solve",s6_l2:"Liaising with the manufacturer for you",s6_l3:"On call or as a subscription",
-  a_eyebrow:"Who it's for",a_title:"The technical partner behind charging infrastructure.",
-  a1_t:"Installers",a1_p:"You install; we solve the software and communication problems outside your trade.",
-  a2_t:"CPOs & operators",a2_p:"Less downtime, fewer unnecessary truck rolls and a clear cause for every fault.",
+  a_eyebrow:"Who it's for",a_title:"Who we work with",
+  a1_t:"Manufacturers and R&amp;D teams",a1_p:"We build custom test setups, investigate unexpected behaviour and help QA teams decide whether a firmware release is ready.",
+  a2_t:"Installers and charge point operators",a2_p:"We investigate connection and transaction issues remotely or on site in North Brabant and Utrecht province.",
   a3_t:"Businesses & HOAs",a3_p:"Own charging site not doing what it should? We find out where it goes wrong — independent of brand or supplier.",
   w_eyebrow:"How we work",w_title:"From report to fix in four steps.",
   w1_t:"Report",w1_p:"Send brand, model, charge point ID and a description or photo of the error.",
