@@ -49,10 +49,10 @@ body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size
 .wrap{max-width:1140px;margin-inline:auto}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
 h1{font-weight:800;font-stretch:125%;font-size:clamp(2.1rem,5.4vw,3.9rem);letter-spacing:-.01em}
 h2{font-weight:800;font-stretch:125%;font-size:clamp(1.6rem,3.4vw,2.4rem)}
-h3{font-weight:600;font-stretch:112%;font-size:1.15rem}
+h3,h4{font-weight:600;font-stretch:112%;font-size:1.15rem}
 p{margin:0}
 .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .lede{font-size:1.12rem;color:var(--muted);max-width:60ch}
@@ -72,7 +72,7 @@ html{scroll-padding-top:100px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{font:500 .8rem var(--mono);background:none;border:0;color:var(--muted);padding:5px 11px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-@media (max-width:980px){.links{display:none}}
+@media (max-width:1060px){.links{display:none}}
 
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--body);padding:13px 22px;border-radius:999px;text-decoration:none;border:1.5px solid var(--accent);cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
@@ -185,7 +185,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 .mnav{display:none}
 .log .row,.log .err{width:max-content;min-width:100%}
 .callbar{display:none}
-@media (max-width:980px){
+@media (max-width:1060px){
   .nav{padding-block:14px}
   .nav .wrap{gap:12px}
   .menu-btn{display:inline-flex}
@@ -230,13 +230,19 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 #ocpp-studio .studio-mark{display:block;margin:16px 0;stroke:var(--mark-ink);color:var(--mark-blue)}
 .studio-heading,.studio-actions{display:flex;align-items:center;gap:18px}
 .studio-actions{flex-wrap:wrap;gap:12px}
-#ocpp-studio .lede{max-width:76ch}
+#evsim .lede,#ocpp-studio .lede{max-width:76ch}
 .studio-specs{font-family:var(--mono);font-size:.87rem;margin:16px 0 24px}
 .studio-plans,.company-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
 .company-story{margin:0 0 44px}.company-story h2{grid-column:1/-1}.company-story p{color:var(--muted)}
 @media(max-width:720px){.studio-plans,.company-story{grid-template-columns:1fr}.studio-heading{gap:12px;margin-bottom:16px}#ocpp-studio .studio-mark{width:58px;height:58px;flex:none}.studio-heading h2{font-size:clamp(1.45rem,6vw,2rem)}}
+#evsim .studio-heading svg{flex:none;color:var(--accent)}
+#studio-services{margin-top:36px;font-size:1.35rem}
+.studio-plans{margin-top:16px}
+.studio-plans a{color:var(--accent);font-weight:600;justify-self:start}
+@media(max-width:720px){#evsim .studio-heading svg{width:58px;height:58px}}
 </style>
-<style>body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}</style>
+<style>body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -247,6 +253,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
     </a>
     <nav class="links" aria-label="Hoofdmenu">
       <a href="#ocpp-studio">OCPP Studio</a>
+      <a href="#evsim">EVSim</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -261,6 +268,7 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
     </button>
     <nav class="mnav" id="mnav" hidden aria-label="Menu">
       <a href="#ocpp-studio">OCPP Studio</a>
+      <a href="#evsim">EVSim</a>
       <a href="#diensten" data-i18n="nav1">Diensten</a>
       <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
       <a href="#tarieven" data-i18n="nav3">Tarieven</a>
@@ -296,16 +304,32 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
   </section>
 
   <section id="ocpp-studio">
-    <div class="studio-heading"><svg width="88" height="88" viewBox="0 0 96 96" class="studio-mark" aria-hidden="true" focusable="false"><use href="assets/ocpp-studio-mark.svg?v=2#studio"/></svg><div><span class="eyebrow" data-i18n="studio_label">Testsoftware voor R&amp;D en QA</span><h2>OCPP Studio</h2></div></div>
+    <div class="studio-heading"><svg width="88" height="88" viewBox="0 0 96 96" class="studio-mark" aria-hidden="true" focusable="false"><use href="assets/ocpp-studio-mark.svg?v=2#studio"/></svg><div><span class="eyebrow" data-i18n="studio_label">Software · Nu beschikbaar</span><h2>OCPP Studio</h2></div></div>
     <p class="lede" data-i18n="studio_intro">Sluit een echt laadstation aan op onze testbackend (CSMS). Verstuur een commando, bekijk het antwoord en herhaal de test na een firmwarewijziging.</p>
     <p class="studio-specs" data-i18n="studio_specs">OCPP 1.6J, 2.0.1 en 2.1 · TLS 1.2 en 1.3 · Security Profiles 1, 2 en 3</p>
     <div class="studio-actions"><a class="btn primary" href="https://ocpp-studio.embedvolt.nl/" data-i18n="studio_open">Open OCPP Studio</a>
-    <a class="btn ghost" href="#contact" id="studio-demo-link" data-i18n="studio_demo">Vraag een demo aan</a>
+    <a class="btn ghost" href="#contact" id="studio-demo-link" data-topic="fo6" data-i18n="studio_demo">Vraag een demo aan</a>
   </div>
+    <h3 id="studio-services" data-i18n="svc_studio">Diensten voor OCPP Studio</h3>
     <div class="studio-plans">
-      <article class="svc"><span class="eyebrow" data-i18n="studio_lab">In ontwikkeling</span><h3 data-i18n="studio_check">Pre-compliance voor laadstations</h3><p data-i18n="studio_check_copy">We ontwikkelen controles voor ENCS, RED (EN 18031), AFIR en de Cyber Resilience Act. Het rapport laat zien wat we hebben getest en waar nog documentatie of inspectie op locatie nodig is. Dit is een technische voorbereiding op een formele beoordeling.</p></article>
-      <article class="svc"><span class="eyebrow" data-i18n="studio_lab">In ontwikkeling</span><h3>EV Simulation</h3><p data-i18n="studio_ev">Met onze voertuigsimulator kunt u straks ISO 15118, DIN SPEC 70121 en de communicatie op signaalniveau testen, waaronder Control Pilot en PWM. Zo kunt u hetzelfde laadscenario herhalen zonder voor elke test een auto nodig te hebben.</p></article>
+      <article class="svc"><h4 data-i18n="security_title">Cybersecurity en certificaten</h4>
+        <p data-i18n="security_body">Onze engineers testen authenticatie, mTLS en certificaatbeheer. We controleren bijvoorbeeld hoe het laadstation reageert op een verlopen certificaat of een onbekende uitgever.</p>
+        <a href="#contact" data-topic="fo7" data-i18n="security_cta">Bespreek een beveiligingstest</a></article>
+      <article class="svc"><h4 data-i18n="check_title">Pre-compliance voor laadstations</h4>
+        <p data-i18n="check_body">We toetsen OCPP en geselecteerde eisen uit ENCS, RED (EN 18031), AFIR en de Cyber Resilience Act. U ontvangt testresultaten, open punten en advies voor hertests. De beoordeling is een voorbereiding op formele certificering.</p>
+        <a href="#contact" data-topic="fo8" data-i18n="check_cta">Vraag een beoordeling aan</a></article>
     </div>
+  </section>
+  <section id="evsim" aria-labelledby="evsim-title">
+    <div class="studio-heading">
+      <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="12" width="74" height="56" rx="10"/><path d="M18 45h11V30h14v22h14V36h13M32 77h24M44 68v9"/>
+      </svg>
+      <div><span class="eyebrow" data-i18n="ev_status">Hardware · In ontwikkeling</span><h2 id="evsim-title">EVSim</h2></div>
+    </div>
+    <p class="lede" data-i18n="ev_intro">EVSim is een zelfstandige voertuigsimulator waarmee u een laadsessie straks zonder auto kunt herhalen. EVSim simuleert de auto aan de laadkabel. OCPP Studio test de communicatie van het laadstation met de backend.</p>
+    <p class="studio-specs" data-i18n="ev_specs">Gepland · ISO 15118 · DIN SPEC 70121 · IEC 61851 (Control Pilot en PWM) · Plug &amp; Charge</p>
+    <a class="btn ghost" href="#contact" data-topic="fo9" data-i18n="ev_cta">Vraag informatie over EVSim</a>
   </section>
   <section id="log">
     <div class="sec-head">
@@ -490,6 +514,9 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
               <option data-i18n="fo3">Load balancing / EMS</option>
               <option data-i18n="fo4">Samenwerking als installateur</option>
               <option data-i18n="fo6">OCPP Studio demo</option>
+              <option data-i18n="fo7">OCPP Studio · Cybersecurity en certificaten</option>
+              <option data-i18n="fo8">OCPP Studio · Pre-compliance</option>
+              <option data-i18n="fo9">EVSim · Voertuigsimulator</option>
               <option data-i18n="fo5">Anders</option>
             </select>
           </label>
@@ -542,12 +569,20 @@ footer .mono{font-family:var(--mono);font-size:.78rem}
 
 // ---- i18n ----
 const EN={
-  studio_label:"Test software for R&amp;D and QA",
+  studio_label:"Software · Available now",
   studio_specs:"OCPP 1.6J, 2.0.1 and 2.1 · TLS 1.2 and 1.3 · Security Profiles 1, 2 and 3",
-  studio_lab:"In progress",
-  studio_check:"Charger pre-compliance",
-  studio_check_copy:"We’re developing checks for ENCS, RED (EN 18031), AFIR and the Cyber Resilience Act. The report will identify what was tested and where documentation or on-site inspection is still needed. It supports preparation for formal assessment.",
-  studio_ev:"Our vehicle simulator will let engineers test ISO 15118, DIN SPEC 70121 and low-level communication, including Control Pilot states and PWM signals. Repeat the same charging scenario without needing a vehicle for every test.",
+  svc_studio:"OCPP Studio services",
+  security_title:"Cybersecurity and certificate testing",
+  security_body:"Our engineers test authentication, mutual TLS and certificate management. For example, we check how your charger responds to an expired certificate or an issuer it does not trust.",
+  security_cta:"Discuss a security test",
+  check_title:"Charger pre-compliance",
+  check_body:"We assess OCPP behaviour and selected requirements from ENCS, RED (EN 18031), AFIR and the Cyber Resilience Act. You get test evidence, a list of gaps and recommended retests to prepare for formal assessment.",
+  check_cta:"Request an assessment",
+  ev_status:"Hardware · In progress",
+  ev_intro:"EVSim is a standalone vehicle simulator that will let you repeat charging sessions without a car. EVSim will emulate the vehicle at the cable. OCPP Studio tests how the charger communicates with the backend.",
+  ev_specs:"Planned coverage · ISO 15118 · DIN SPEC 70121 · IEC 61851 (Control Pilot and PWM) · Plug &amp; Charge",
+  ev_cta:"Enquire about EVSim",
+  fo7:"OCPP Studio · Cybersecurity and certificates",fo8:"OCPP Studio · Pre-compliance",fo9:"EVSim · Vehicle simulator",
   company_title:"About EmbedVolt Engineering",
   company_story:"Software developers and QA engineers founded EmbedVolt in the Netherlands in 2026 after working across several EV charging companies. Our goal is to make charging station development and validation simpler.",
   company_work:"We develop charging software and custom test environments. We work with your engineers to check interoperability and communication security across the vehicle, charger and backend. We also help translate evolving European requirements into specific test questions.",
@@ -636,7 +671,10 @@ document.getElementById('form').addEventListener('submit',ev=>{
   document.getElementById('f-copy').onclick=()=>{if(navigator.clipboard){navigator.clipboard.writeText(body).catch(()=>selectText(document.getElementById('f-body')));}else selectText(document.getElementById('f-body'));};
 });
 
-document.getElementById("studio-demo-link").addEventListener("click",()=>{const sel=document.getElementById("f-type");sel.selectedIndex=Array.from(sel.options).findIndex(o=>o.dataset.i18n==="fo6");});
+document.querySelectorAll("[data-topic]").forEach(link=>link.addEventListener("click",()=>{
+  const sel=document.getElementById("f-type");
+  sel.selectedIndex=Array.from(sel.options).findIndex(o=>o.dataset.i18n===link.dataset.topic);
+}));
 // ---- mobile menu ----
 (function(){const b=document.getElementById('menu-btn'),m=document.getElementById('mnav');if(!b)return;
 b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);});
